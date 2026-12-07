@@ -13,14 +13,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Thushara & Wadusha — Wedding Invitation",
+  title: "Thushara & Wadusha — Thank You & Wedding Memories",
   description:
-    "The Wedding Celebration of Thushara & Wadusha. Thursday, 26 November 2026 at Hotel Green Court, Homagama.",
+    "Thank you for celebrating the wedding of Thushara & Wadusha on Thursday, 26 November 2026 at Grand Ball Room Banquet Hall, Hotel Green Court, Homagama.",
   openGraph: {
-    title: "Thushara & Wadusha — Wedding Invitation",
+    title: "Thushara & Wadusha — Thank You & Wedding Memories",
     description:
-      "We warmly invite you to celebrate our wedding day with us. Thursday, 26 November 2026 at Hotel Green Court, Homagama.",
-    siteName: "Thushara & Wadusha Wedding Invitation",
+      "Thank you for celebrating our wedding day with us on Thursday, 26 November 2026 at Grand Ball Room Banquet Hall, Hotel Green Court, Homagama.",
+    siteName: "Thushara & Wadusha — Thank You & Memories",
     images: [
       {
         url: "/photos/moments/photo-1.webp",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Thushara & Wadusha — Wedding Invitation",
+    title: "Thushara & Wadusha — Thank You & Wedding Memories",
     description:
-      "The Wedding Celebration of Thushara & Wadusha. Thursday, 26 November 2026 at Hotel Green Court, Homagama.",
+      "Thank you for celebrating the wedding of Thushara & Wadusha on Thursday, 26 November 2026 at Grand Ball Room Banquet Hall, Hotel Green Court, Homagama.",
     images: ["/photos/moments/photo-1.webp"],
   },
 };

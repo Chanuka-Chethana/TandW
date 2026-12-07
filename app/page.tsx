@@ -140,7 +140,7 @@ export default function Home() {
       {/* Scene 6: "With the Blessings of Our Families" — Honoring Groom & Bride Parents */}
       <FamilyBlessingsScene />
 
-      {/* Scene 7: "Will You Join Us?" — Heartfelt Acceptance/Decline & RSVP Stationery (Directly after Families) */}
+      {/* Scene 7: "Thank You" — Wedding Guestbook & Wishes (Directly after Families) */}
       <WillYouJoinUsScene />
 
       {/* Scene 7: "Moments We Love" — Floating Photographs Scene */}

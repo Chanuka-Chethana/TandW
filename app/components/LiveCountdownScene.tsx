@@ -1,13 +1,57 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronDown, Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-const WEDDING_TARGET = new Date("2026-11-26T00:00:00+05:30").getTime();
+const WEDDING_TIME_ZONE = "Asia/Colombo";
+const WEDDING_DATE_STR = "2026-11-26";
+const WEDDING_TIME_STR = "09:00:00";
+const WEDDING_START_MS = new Date("2026-11-26T09:00:00+05:30").getTime();
+
+function getElapsedSinceWedding(): {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+} {
+  // Use Temporal when natively available for DST/timezone-safe elapsed differentials
+  const TemporalApi = (globalThis as unknown as { Temporal?: any }).Temporal;
+  if (TemporalApi?.Now?.zonedDateTimeISO && TemporalApi?.PlainDate?.from) {
+    try {
+      const now = TemporalApi.Now.zonedDateTimeISO(WEDDING_TIME_ZONE);
+      const start = TemporalApi.PlainDate.from(WEDDING_DATE_STR)
+        .toPlainDateTime(WEDDING_TIME_STR)
+        .toZonedDateTime(WEDDING_TIME_ZONE);
+      const duration = now.since(start, {
+        largestUnit: "day",
+        smallestUnit: "second",
+      });
+      if (duration.sign >= 0) {
+        return {
+          days: duration.days,
+          hours: duration.hours,
+          minutes: duration.minutes,
+          seconds: duration.seconds,
+        };
+      }
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    } catch {
+      // Fall through to standard calculation if Temporal throws
+    }
+  }
+
+  const diff = Math.max(0, Date.now() - WEDDING_START_MS);
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
 
 export default function LiveCountdownScene() {
   const [mounted, setMounted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({
+  const [elapsed, setElapsed] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
@@ -16,19 +60,12 @@ export default function LiveCountdownScene() {
 
   useEffect(() => {
     setMounted(true);
-    const updateCountdown = () => {
-      const now = Date.now();
-      const diff = Math.max(0, WEDDING_TARGET - now);
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / (1000 * 60)) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-      });
+    const updateElapsed = () => {
+      setElapsed(getElapsedSinceWedding());
     };
 
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
+    updateElapsed();
+    const interval = setInterval(updateElapsed, 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -38,17 +75,17 @@ export default function LiveCountdownScene() {
   };
 
   const units = [
-    { label: "DAYS", value: timeLeft.days },
-    { label: "HOURS", value: timeLeft.hours },
-    { label: "MINUTES", value: timeLeft.minutes },
-    { label: "SECONDS", value: timeLeft.seconds },
+    { label: "DAYS", value: elapsed.days },
+    { label: "HOURS", value: elapsed.hours },
+    { label: "MINUTES", value: elapsed.minutes },
+    { label: "SECONDS", value: elapsed.seconds },
   ];
 
   return (
     <section
       className="live-countdown-scene"
       id="countdown-section"
-      aria-label="Live Wedding Countdown"
+      aria-label="Time Married Since Wedding"
     >
       {/* Background Starry Dust */}
       <div className="countdown-celestial-bg" aria-hidden="true">
@@ -69,13 +106,13 @@ export default function LiveCountdownScene() {
       <div className="countdown-content-wrapper">
         <header className="countdown-header">
 
-          <h2 className="countdown-title">COUNTING DOWN TO FOREVER</h2>
+          <h2 className="countdown-title">HAPPILY MARRIED SINCE</h2>
           <p className="countdown-subtitle">
-            Thursday, 26 November 2026
+            Thursday, 26 November 2026 · 9:00 AM
           </p>
         </header>
 
-        {/* 4 Majestic Live Cards */}
+        {/* 4 Live Cards */}
         <div className="countdown-grid">
           {units.map(({ label, value }) => (
             <div className="countdown-card" key={label}>
@@ -93,15 +130,13 @@ export default function LiveCountdownScene() {
           ))}
         </div>
 
-
-
-        {/* Scroll Down Indicator to Hero Cover */}
+        {/* Scroll Down Indicator */}
         <div className="countdown-scroll-cue-wrap">
           <button
             type="button"
             className="scroll-down-cue-btn"
             onClick={handleScrollToNext}
-            aria-label="Scroll down to wedding invitation"
+            aria-label="Scroll down to venue memories"
             title="Scroll down"
           >
             <span className="scroll-down-cue-text">SCROLL DOWN</span>

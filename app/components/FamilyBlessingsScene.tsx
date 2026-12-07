@@ -227,16 +227,16 @@ export default function FamilyBlessingsScene() {
             <span className="divider-glow-line" />
           </div>
 
-          <p className="family-share-joy-text">WE INVITE YOU TO SHARE IN OUR JOY</p>
+          <p className="family-share-joy-text">GRATEFUL FOR YOUR LOVE &amp; BLESSINGS</p>
 
           <button
             type="button"
             className="family-to-rsvp-btn"
             onClick={handleScrollToRsvp}
-            aria-label="Continue to RSVP"
-            title="Continue to RSVP"
+            aria-label="Continue to thank you and guestbook wishes"
+            title="Continue to Thank You & Wishes"
           >
-            <span>CONTINUE TO RSVP</span>
+            <span>READ &amp; LEAVE WISHES</span>
             <ChevronDown size={16} className="family-arrow-bounce" />
           </button>
         </div>

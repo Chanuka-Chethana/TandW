@@ -144,6 +144,8 @@ export default function MomentsWeLoveScene() {
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const galleryRef = useRef<HTMLDivElement | null>(null);
+  const lightboxDialogRef = useRef<HTMLDialogElement | null>(null);
+  const pressedOutsideRef = useRef(false);
 
   // Fetch dynamic photos list from /api/photos
   useEffect(() => {
@@ -192,14 +194,25 @@ export default function MomentsWeLoveScene() {
     };
   }, []);
 
-  // Keyboard navigation for Lightbox
+  // Native <dialog> open/close + keyboard arrow navigation for Lightbox
+  useEffect(() => {
+    const dialog = lightboxDialogRef.current;
+    if (!dialog) return;
+
+    if (activePhotoIdx !== null) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [activePhotoIdx]);
+
   useEffect(() => {
     if (activePhotoIdx === null) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActivePhotoIdx(null);
-      } else if (e.key === "ArrowLeft") {
+      if (e.key === "ArrowLeft") {
         setActivePhotoIdx((prev) =>
           prev !== null ? (prev > 0 ? prev - 1 : photos.length - 1) : null
         );
@@ -211,13 +224,10 @@ export default function MomentsWeLoveScene() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
-  }, [activePhotoIdx]);
+  }, [activePhotoIdx, photos.length]);
 
   // Current choreography status text
   const currentStage = useMemo(() => {
@@ -286,7 +296,7 @@ export default function MomentsWeLoveScene() {
           <header className="moments-sticky-header">
             <h2 className="moments-title">MOMENTS WE LOVE</h2>
             <p className="moments-subtitle">
-              From one hello to a lifetime of hellos.
+              Photographs from our journey and wedding day.
             </p>
 
             {/* Live Choreography Pill Indicator */}
@@ -551,9 +561,9 @@ export default function MomentsWeLoveScene() {
       <section ref={galleryRef} className="moments-full-showcase" aria-label="All Wedding Photographs">
         <div className="showcase-header">
 
-          <h3 className="showcase-title">A LIFETIME IN THE MAKING</h3>
+          <h3 className="showcase-title">WEDDING ALBUM &amp; MEMORIES</h3>
           <p className="showcase-desc">
-            Each printed photograph preserves a precious milestone. Click any portrait to enlarge in full luxury resolution.
+            Select any photograph to view it full size.
           </p>
 
         </div>
@@ -605,20 +615,43 @@ export default function MomentsWeLoveScene() {
       </section>
 
       {/* =========================================================================
-          PART 3: LUXURY FULL-SCREEN LIGHTBOX MODAL
+          PART 3: FULL-SCREEN LIGHTBOX MODAL (<dialog>)
           ========================================================================= */}
-      {activePhotoIdx !== null && photos[activePhotoIdx] && (
-        <div
-          className="moments-lightbox-backdrop"
-          onClick={() => setActivePhotoIdx(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Full size photo viewer"
-        >
-          <div
-            className="moments-lightbox-content"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <dialog
+        ref={lightboxDialogRef}
+        className="moments-lightbox-dialog"
+        aria-label="Full size photo viewer"
+        {...({ closedby: "any" } as Record<string, string>)}
+        onClose={() => setActivePhotoIdx(null)}
+        onPointerDown={(e) => {
+          if (e.target instanceof Element && e.target.closest("button, .moments-lightbox-photo-wrap")) {
+            pressedOutsideRef.current = false;
+            return;
+          }
+          const content = e.currentTarget.querySelector(".moments-lightbox-content");
+          if (!content) return;
+          const r = content.getBoundingClientRect();
+          pressedOutsideRef.current =
+            e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        }}
+        onPointerUp={(e) => {
+          if (!pressedOutsideRef.current) return;
+          pressedOutsideRef.current = false;
+          if (e.target instanceof Element && e.target.closest("button, .moments-lightbox-photo-wrap")) {
+            return;
+          }
+          const content = e.currentTarget.querySelector(".moments-lightbox-content");
+          if (!content) return;
+          const r = content.getBoundingClientRect();
+          const releasedOutside =
+            e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          if (releasedOutside) {
+            setActivePhotoIdx(null);
+          }
+        }}
+      >
+        {activePhotoIdx !== null && photos[activePhotoIdx] && (
+          <div className="moments-lightbox-content">
             {/* Close Button */}
             <button
               type="button"
@@ -626,6 +659,7 @@ export default function MomentsWeLoveScene() {
               onClick={() => setActivePhotoIdx(null)}
               aria-label="Close viewer"
               title="Close (Esc)"
+              autoFocus
             >
               <X size={20} />
             </button>
@@ -634,12 +668,11 @@ export default function MomentsWeLoveScene() {
             <button
               type="button"
               className="moments-lightbox-nav prev"
-              onClick={(e) => {
-                e.stopPropagation();
+              onClick={() =>
                 setActivePhotoIdx((prev) =>
                   prev !== null ? (prev > 0 ? prev - 1 : photos.length - 1) : null
-                );
-              }}
+                )
+              }
               aria-label="Previous photograph"
               title="Previous photo (Left arrow)"
             >
@@ -650,12 +683,11 @@ export default function MomentsWeLoveScene() {
             <button
               type="button"
               className="moments-lightbox-nav next"
-              onClick={(e) => {
-                e.stopPropagation();
+              onClick={() =>
                 setActivePhotoIdx((prev) =>
                   prev !== null ? (prev < photos.length - 1 ? prev + 1 : 0) : null
-                );
-              }}
+                )
+              }
               aria-label="Next photograph"
               title="Next photo (Right arrow)"
             >
@@ -681,8 +713,8 @@ export default function MomentsWeLoveScene() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   );
 }

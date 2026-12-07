@@ -856,18 +856,34 @@
    PART 3: FULL-SCREEN LUXURY LIGHTBOX MODAL
    -------------------------------------------------------------------------- */
 
-.moments-lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(19, 0, 33, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  z-index: 9999;
+.moments-lightbox-dialog {
+  margin: auto;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  color: inherit;
+}
+
+.moments-lightbox-dialog[open] {
   display: flex;
   align-items: center;
   justify-content: center;
   animation: lightboxFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-  padding: 20px;
+}
+
+.moments-lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.moments-lightbox-dialog::backdrop {
+  background: rgba(19, 0, 33, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .moments-lightbox-content {

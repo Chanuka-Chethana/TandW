@@ -523,11 +523,10 @@ export default function DestinationMapScene() {
             <div className="dest-qr-content">
 
 
-              <h3 className="dest-qr-title">Scan for Hotel Location</h3>
+              <h3 className="dest-qr-title">Where We Celebrated</h3>
 
               <p className="dest-qr-instruction">
-                Scan with your phone camera for live turn-by-turn navigation to{" "}
-                <strong className="dest-qr-hotel-name">Hotel Green Court</strong> (Grand Ball Room Banquet Hall), Homagama.
+                <strong className="dest-qr-hotel-name">Hotel Green Court</strong> (Grand Ball Room Banquet Hall), Homagama — where our families and friends gathered on 26 November 2026.
               </p>
 
               <div className="dest-qr-actions">
@@ -536,10 +535,10 @@ export default function DestinationMapScene() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="dest-directions-btn google-maps-btn"
-                  title="Open Hotel Green Court in Google Maps for turn-by-turn navigation"
+                  title="View Hotel Green Court in Google Maps"
                 >
                   <GoogleMapsPinIcon size={20} />
-                  <span className="google-maps-btn-text">Open in Google Maps</span>
+                  <span className="google-maps-btn-text">View in Google Maps</span>
                   <ExternalLink size={14} className="google-maps-btn-arrow" />
                 </a>
               </div>

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { Sparkles, Heart, CalendarPlus, ChevronDown, Check, ExternalLink, X } from "lucide-react";
+import { Sparkles, ChevronDown } from "lucide-react";
 import HandHeartDrawing from "./HandHeartDrawing";
-import { saveDateUniversally, PlatformType } from "../utils/calendar";
 
 interface AlmanacCalendarSceneProps {
   isActive?: boolean;
@@ -42,16 +41,13 @@ export default function AlmanacCalendarScene({
   const [displayedMonth, setDisplayedMonth] = useState<string>("SEPTEMBER");
   const [activeSearchDate, setActiveSearchDate] = useState<number | null>(null);
   const [pulseActive, setPulseActive] = useState<boolean>(false);
-  const [toastInfo, setToastInfo] = useState<{ platform: PlatformType; googleUrl: string } | null>(null);
   const searchIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const handleSaveDate = () => {
-    const result = saveDateUniversally();
-    setToastInfo(result);
-    // Auto-dismiss toast after 6 seconds
-    setTimeout(() => {
-      setToastInfo((current) => (current === result ? null : current));
-    }, 6000);
+  const handleScrollToMemories = () => {
+    const target = document.getElementById("moments-we-love") || document.getElementById("order-of-the-day");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   useEffect(() => {
@@ -162,7 +158,7 @@ export default function AlmanacCalendarScene({
             }`}
         >
 
-          <span className="almanac-eyebrow-text">THE DAY HAS BEEN CHOSEN</span>
+          <span className="almanac-eyebrow-text">THE DAY WE TIED THE KNOT</span>
         </div>
 
         {/* The Almanac Calendar Card */}
@@ -256,26 +252,26 @@ export default function AlmanacCalendarScene({
             onExplore={handleScrollDown}
           />
 
-          {/* Dedicated Universal 1-Click Save the Date Button & Scroll Down Cue */}
+          {/* Dedicated View Memories Button & Scroll Down Cue */}
           <div className={`almanac-actions-container ${phase >= 7 ? "visible" : ""}`}>
             <button
               type="button"
               className="universal-save-date-btn"
-              onClick={handleSaveDate}
-              id="save-date-universal-btn"
-              aria-label="Save wedding date to your calendar in 1 click"
+              onClick={handleScrollToMemories}
+              id="view-memories-btn"
+              aria-label="Jump to wedding photos and memories"
             >
               <span className="btn-glow-shimmer" />
 
-              <span className="btn-text">SAVE THE DATE</span>
+              <span className="btn-text">VIEW MEMORIES</span>
             </button>
 
-            {/* Scroll Down Indicator to The Day Unfolds */}
+            {/* Scroll Down Indicator to How Our Day Unfolded */}
             <button
               type="button"
               className="scroll-down-cue-btn"
               onClick={handleScrollDown}
-              aria-label="Scroll down to The Day Unfolds timeline"
+              aria-label="Scroll down to how our day unfolded"
               title="Scroll down"
             >
               <span className="scroll-down-cue-text">SCROLL DOWN</span>
@@ -284,41 +280,6 @@ export default function AlmanacCalendarScene({
           </div>
         </div>
       </div>
-
-      {/* Universal 1-Click Save Confirmation Toast */}
-      {toastInfo && (
-        <div className="universal-save-toast" role="status" aria-live="polite">
-          <div className="toast-icon-wrap">
-            <Check size={18} strokeWidth={2.8} />
-          </div>
-          <div className="toast-content-wrap">
-            <p className="toast-main-msg">Wedding Date Saved to Your Calendar!</p>
-            <p className="toast-detail-msg">
-              Thursday, 26 November 2026 · 9:00 AM – 4:00 PM · Grand Ball Room Banquet Hall, Hotel Green Court, Homagama
-            </p>
-          </div>
-          {toastInfo.platform === "windows" && (
-            <a
-              href={toastInfo.googleUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="toast-web-link"
-              title="Add to Google Calendar in browser"
-            >
-              <span>Google Cal</span>
-              <ExternalLink size={12} />
-            </a>
-          )}
-          <button
-            type="button"
-            className="toast-close-btn"
-            onClick={() => setToastInfo(null)}
-            aria-label="Dismiss notification"
-          >
-            <X size={14} />
-          </button>
-        </div>
-      )}
     </section>
   );
 }

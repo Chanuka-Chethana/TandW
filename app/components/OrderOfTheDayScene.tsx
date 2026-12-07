@@ -243,7 +243,7 @@ export default function OrderOfTheDayScene() {
         {/* Header Block: Traditional Scroll Heading */}
         <header className="sundial-header">
 
-          <h2 className="sundial-title">THE DAY UNFOLDS</h2>
+          <h2 className="sundial-title">HOW OUR DAY UNFOLDED</h2>
           <p className="sundial-subtitle">
             Thursday, 26 November 2026
           </p>
@@ -475,7 +475,7 @@ export default function OrderOfTheDayScene() {
                   }`}
               >
                 <span className="station-time-text">10:00 AM</span>
-                <span className="station-time-badge">Celebration Begins</span>
+                <span className="station-time-badge">Wedding Reception</span>
               </div>
 
               {/* Center Column: Node Dot */}
@@ -567,7 +567,7 @@ export default function OrderOfTheDayScene() {
               aria-label="Replay The Day Unfolds animation"
             >
               <RotateCcw size={13} />
-              <span>Replay The Day Unfolds</span>
+              <span>Replay Timeline</span>
             </button>
           </div>
 
@@ -580,7 +580,7 @@ export default function OrderOfTheDayScene() {
                 const el = document.getElementById("countdown-section") || document.getElementById("home");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              aria-label="Scroll down to live countdown"
+              aria-label="Scroll down to time married counter"
               title="Scroll down"
             >
               <span className="scroll-down-cue-text">SCROLL DOWN</span>

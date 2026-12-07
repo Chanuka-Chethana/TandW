@@ -212,7 +212,7 @@ export default function HandHeartDrawing({
       onClick={onExplore}
       role="button"
       tabIndex={0}
-      aria-label="Wedding Date: November 26, 2026. Click to explore wedding invitation."
+      aria-label="Wedding Date: November 26, 2026. Click to view wedding memories."
     >
       {/* Dynamic Hand-Drawing HTML5 Canvas */}
       <canvas

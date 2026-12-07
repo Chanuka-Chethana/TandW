@@ -374,33 +374,33 @@ export default function GoldenPoruwaPreloader({ onComplete, isOpen = true }: Pre
             ================================================================== */}
         <div className="poruwa-text-box">
           <p className={`poruwa-eyebrow ${showText ? "visible" : ""}`}>
-            THE WEDDING OF
+            THANK YOU FOR CELEBRATING
           </p>
           <h1 className={`poruwa-names ${showText ? "visible" : ""}`}>
             THUSHARA<span className="ampersand">&</span>WADUSHA
           </h1>
           <p className={`poruwa-blessing ${showText ? "visible" : ""}`}>
-            A moment of love awaits...
+            26 November 2026 · Our wedding memories
           </p>
         </div>
 
         {/* ==================================================================
-            Step 6: Screen Elegantly Opens Into The Invitation
+            Step 6: Screen Elegantly Opens Into The Keepsake Memories
             ================================================================== */}
         <div className={`poruwa-action-group ${isReady ? "visible" : ""}`}>
           <button
             type="button"
             className="poruwa-enter-btn"
             onClick={handleOpen}
-            aria-label="Enter wedding invitation"
+            aria-label="Open wedding memories"
           >
             
-            <span>Opening Invitation</span>
+            <span>View Memories</span>
             
           </button>
 
           {/* Auto progress bar */}
-          <div className="poruwa-progress-container" title="Auto-revealing invitation">
+          <div className="poruwa-progress-container" title="Opening keepsake">
             <div className="poruwa-progress-bar" style={{ width: `${progress}%` }} />
           </div>
         </div>

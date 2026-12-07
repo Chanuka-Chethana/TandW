@@ -75,7 +75,7 @@ export default function CoupleContactScene() {
 
           <h2 className="contact-title">GET IN TOUCH</h2>
           <p className="contact-subtitle">
-            Need directions or have a question? We’d love to hear from you anytime.
+            Thank you for celebrating with us. We’d love to stay in touch anytime.
           </p>
         </header>
 
@@ -211,8 +211,8 @@ export default function CoupleContactScene() {
         <div className="contact-farewell-section">
 
 
-          <p className="farewell-script">Two hearts, one beautiful beginning</p>
-          <h3 className="farewell-heading">SEE YOU ON OUR SPECIAL DAY</h3>
+          <p className="farewell-script">26 November 2026 · Forever begins</p>
+          <h3 className="farewell-heading">THANK YOU FOR CELEBRATING WITH US</h3>
 
 
           <p className="farewell-blessing">
